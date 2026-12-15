@@ -1,0 +1,2450 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "twitch.CategoryDataResponse": {
+      "properties": {
+        "data": {
+          "description": "Data is the upstream data object unchanged.",
+          "type": "object"
+        },
+        "game": {
+          "example": "just-chatting",
+          "type": "string"
+        },
+        "id": {
+          "description": "ID is the numeric Twitch category id.",
+          "example": "509658",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelAboutResponse": {
+      "properties": {
+        "data": {
+          "description": "Data is the upstream data object unchanged: the description, display name,\ncolour, profile image, follower total, roles, channel and last broadcast,\nprimary team, social links, schedule and the latest videos.",
+          "type": "object"
+        },
+        "id": {
+          "description": "ID is the numeric Twitch user id of the channel.",
+          "example": "71092938",
+          "type": "string"
+        },
+        "login": {
+          "example": "xqc",
+          "type": "string"
+        },
+        "warnings": {
+          "description": "Warnings names fields Twitch withheld from this response, such as\nuser.channel.socialMedias when its browser attestation check refuses the\nrequest; the withheld field is null in data.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelDataResponse": {
+      "properties": {
+        "data": {
+          "description": "Data is the upstream data object unchanged.",
+          "type": "object"
+        },
+        "id": {
+          "description": "ID is the numeric Twitch user id (empty only when the operation does not\nreturn one).",
+          "example": "71092938",
+          "type": "string"
+        },
+        "login": {
+          "example": "xqc",
+          "type": "string"
+        },
+        "warnings": {
+          "description": "Warnings names fields Twitch withheld from this response (see\nChannelAboutResponse.Warnings); empty for complete responses.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelGame": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "example": "League of Legends",
+          "type": "string"
+        },
+        "slug": {
+          "example": "league-of-legends",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelPanelsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of panels.",
+          "example": 10,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream data object unchanged (panels with id, type, title,\nimage, link, description and alt text, plus the cheer info).",
+          "type": "object"
+        },
+        "id": {
+          "description": "ID is the numeric Twitch user id the panels were requested for.",
+          "example": "71092938",
+          "type": "string"
+        },
+        "login": {
+          "example": "xqc",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelResponse": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "is_live": {
+          "example": true,
+          "type": "boolean"
+        },
+        "is_partner": {
+          "example": true,
+          "type": "boolean"
+        },
+        "last_broadcast_title": {
+          "type": "string"
+        },
+        "login": {
+          "type": "string"
+        },
+        "primary_color_hex": {
+          "example": "8205B3",
+          "type": "string"
+        },
+        "primary_team": {
+          "$ref": "#/definitions/twitch.ChannelTeam"
+        },
+        "profile_image_url": {
+          "type": "string"
+        },
+        "stream": {
+          "$ref": "#/definitions/twitch.ChannelStream"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelStream": {
+      "properties": {
+        "game": {
+          "$ref": "#/definitions/twitch.ChannelGame"
+        },
+        "id": {
+          "type": "string"
+        },
+        "started_at": {
+          "example": "2026-08-14T07:18:46Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ChannelTeam": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "example": "yumetalent",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.Clip": {
+      "properties": {
+        "created_at": {
+          "example": "2026-08-07T10:59:22Z",
+          "type": "string"
+        },
+        "curator": {
+          "$ref": "#/definitions/twitch.ClipCurator"
+        },
+        "cursor": {
+          "description": "Cursor is the edge cursor Twitch attaches to the last clip of a page\n(null on the others). Twitch rejects a cursor from an anonymous reader\nwith an integrity check, so it cannot be sent back.",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "example": 42,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras holds every upstream clip key this record does not model: slug,\nembedURL, language, broadcaster (with roles and clip settings),\nbroadcastIdentifier, assets, guestStarParticipants, comment counts and\nflags, the game's boxArtURL and the __typename values.",
+          "type": "object"
+        },
+        "game": {
+          "$ref": "#/definitions/twitch.ClipGame"
+        },
+        "id": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "view_count": {
+          "example": 5370,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ClipCurator": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "login": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ClipGame": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "example": "League of Legends",
+          "type": "string"
+        },
+        "slug": {
+          "example": "league-of-legends",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ClipsResponse": {
+      "properties": {
+        "clips": {
+          "items": {
+            "$ref": "#/definitions/twitch.Clip"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds the upstream keys outside the clip rows (clips.pageInfo and\nthe __typename values).",
+          "type": "object"
+        },
+        "login": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ScheduleCategory": {
+      "properties": {
+        "box_art_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "example": "League of Legends",
+          "type": "string"
+        },
+        "slug": {
+          "example": "league-of-legends",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ScheduleResponse": {
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "next_segment_at": {
+          "example": "2026-08-15T12:00:00Z",
+          "type": "string"
+        },
+        "next_segment_id": {
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/definitions/twitch.ScheduleSegment"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.ScheduleSegment": {
+      "properties": {
+        "cancelled_until": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/twitch.ScheduleCategory"
+          },
+          "type": "array"
+        },
+        "end_at": {
+          "example": "2026-08-15T19:00:00Z",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_cancelled": {
+          "example": false,
+          "type": "boolean"
+        },
+        "start_at": {
+          "example": "2026-08-15T12:00:00Z",
+          "type": "string"
+        },
+        "title": {
+          "example": "LEC",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.SearchCategory": {
+      "properties": {
+        "box_art_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "slug": {
+          "example": "valorant",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.SearchChannel": {
+      "properties": {
+        "game_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_live": {
+          "example": true,
+          "type": "boolean"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "login": {
+          "type": "string"
+        },
+        "profile_image_url": {
+          "type": "string"
+        },
+        "stream_title": {
+          "type": "string"
+        },
+        "viewers_count": {
+          "example": 3361,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.SearchResponse": {
+      "properties": {
+        "count": {
+          "example": 10,
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/twitch.SearchResult"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.SearchResult": {
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/twitch.SearchCategory"
+        },
+        "channel": {
+          "$ref": "#/definitions/twitch.SearchChannel"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "description": "\"category\" or \"channel\"",
+          "example": "channel",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.Stream": {
+      "properties": {
+        "broadcaster": {
+          "$ref": "#/definitions/twitch.StreamBroadcaster"
+        },
+        "id": {
+          "type": "string"
+        },
+        "preview_image_url": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "viewers_count": {
+          "example": 56596,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.StreamBroadcaster": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_partner": {
+          "example": true,
+          "type": "boolean"
+        },
+        "login": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.StreamsResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "game": {
+          "type": "string"
+        },
+        "streams": {
+          "items": {
+            "$ref": "#/definitions/twitch.Stream"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.TeamMember": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_live": {
+          "example": true,
+          "type": "boolean"
+        },
+        "login": {
+          "type": "string"
+        },
+        "profile_image_url": {
+          "type": "string"
+        },
+        "viewers_count": {
+          "example": 38251,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.TeamResponse": {
+      "properties": {
+        "banner_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Yume Talent",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "member_count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/twitch.TeamMember"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "owner_login": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.TopGame": {
+      "properties": {
+        "box_art_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Dota 2",
+          "type": "string"
+        },
+        "slug": {
+          "example": "dota-2",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "viewers_count": {
+          "example": 390201,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.TopGamesResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/twitch.TopGame"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.Video": {
+      "properties": {
+        "game": {
+          "$ref": "#/definitions/twitch.ClipGame"
+        },
+        "id": {
+          "type": "string"
+        },
+        "length_seconds": {
+          "example": 20818,
+          "type": "integer"
+        },
+        "owner": {
+          "$ref": "#/definitions/twitch.VideoOwner"
+        },
+        "published_at": {
+          "example": "2022-04-02T07:10:16Z",
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "view_count": {
+          "example": 2800795,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.VideoOwner": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_partner": {
+          "example": true,
+          "type": "boolean"
+        },
+        "login": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.VideosResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "login": {
+          "type": "string"
+        },
+        "videos": {
+          "items": {
+            "$ref": "#/definitions/twitch.Video"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.VodComment": {
+      "properties": {
+        "badges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "commenter": {
+          "$ref": "#/definitions/twitch.VodCommentCommenter"
+        },
+        "created_at": {
+          "example": "2026-08-14T07:20:39Z",
+          "type": "string"
+        },
+        "fragments": {
+          "items": {
+            "$ref": "#/definitions/twitch.VodCommentFragment"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "offset_seconds": {
+          "example": 113,
+          "type": "integer"
+        },
+        "user_color": {
+          "example": "#0000FF",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.VodCommentCommenter": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "login": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.VodCommentFragment": {
+      "properties": {
+        "emote_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.VodCommentsResponse": {
+      "properties": {
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/twitch.VodComment"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 55,
+          "type": "integer"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "next_offset_seconds": {
+          "example": 140,
+          "type": "integer"
+        },
+        "offset_seconds": {
+          "example": 0,
+          "type": "integer"
+        },
+        "video_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.categoryDataResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.CategoryDataResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.channelAboutResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.ChannelAboutResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.channelDataResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.ChannelDataResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.channelPanelsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.ChannelPanelsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.channelResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.ChannelResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.clipsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.ClipsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.scheduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.ScheduleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.streamsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.StreamsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.teamResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.TeamResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.topGamesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.TopGamesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.videosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.VideosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "twitch.vodCommentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/twitch.VodCommentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/twitch/category-banner": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the category directory banner: id, slug, name, display name, box art and cover URLs, description, current viewers and followers counts and the first live streams exactly as Twitch sends it (operation `Directory_DirectoryBanner`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown category slug is a 404.",
+        "operationId": "twitch-category-banner",
+        "parameters": [
+          {
+            "description": "Twitch category slug (the lowercase URL slug, e.g. just-chatting)",
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string",
+            "x-example": "just-chatting"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.categoryDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch category's directory banner data",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/category-directory": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the category directory root identity: id, name, display name and slug exactly as Twitch sends it (operation `DirectoryRoot_Directory`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown category slug is a 404.",
+        "operationId": "twitch-category-directory",
+        "parameters": [
+          {
+            "description": "Twitch category slug (the lowercase URL slug, e.g. just-chatting)",
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string",
+            "x-example": "just-chatting"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.categoryDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch category's directory identity",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Twitch channel's profile (partner status, team, last broadcast title) plus its current live status (started time and game/category, when live).",
+        "operationId": "twitch-channel",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. caedrel for twitch.tv/caedrel)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "caedrel"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's profile and live status",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-about": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Twitch channel's About tab payload exactly as Twitch sends it: the description (bio), display name, primary colour, profile image, follower total, partner and affiliate roles, channel id, last broadcast, primary team, social links, schedule and the latest videos. The payload is kept verbatim in data, so every field Twitch returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-about",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelAboutResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's About tab data",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-badges": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel's chat badge sets (global and channel badges with their image URLs and titles) as the chat list reads them; the payload is about 40 KB exactly as Twitch sends it (operation `ChatList_Badges`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-badges",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Twitch channel's chat badge sets",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-collaborators": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel's collaboration (shared-stream) list: the channel id and `collaboration`, null when the channel has none. The login is resolved to the numeric user id first exactly as Twitch sends it (operation `CollaboratorListQuery`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-collaborators",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's collaboration list",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-drops": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the drop campaigns tied to the channel (`channelDropCampaigns`, null when none are running). The login is resolved to the numeric user id first exactly as Twitch sends it (operation `ChannelDropsCampaigns`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-drops",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the drop campaigns of a Twitch channel",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-goals": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel's active goals (follower, subscriber and similar goals with progress), as the edges list the site reads; a channel with no goal returns an empty edges list exactly as Twitch sends it (operation `ActiveGoals`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-goals",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Twitch channel's active goals",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-guests": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel's guest-star session call (`guestStarSessionCall`, null when no session is running). The login is resolved to the numeric user id first exactly as Twitch sends it (operation `GuestListQuery`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-guests",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's guest-star session",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-home-carousel": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel home page's offline carousel payload: the user id, login, display name, description and the channel's `home` card and social media links exactly as Twitch sends it (operation `HomeOfflineCarousel`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-home-carousel",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's home page carousel data",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-leaderboards": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel's weekly leaderboards (bits and gifted subs, the top 10 items with rank context 2) with the time period, seconds remaining and each leaderboard id; the leaderboards are null for a channel that has none. The login is resolved to the numeric user id first exactly as Twitch sends it (operation `ChannelLeaderboards`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-leaderboards",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's weekly supporter leaderboards",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-panels": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the info panels shown under a Twitch channel's stream exactly as Twitch sends them: each panel has its id, type, title, image URL, link URL, description (markdown) and alt text, plus the channel's cheer info. count is the number of panels; a channel with none returns an empty list. The login is resolved to the numeric user id first. An unknown login is a 404.",
+        "operationId": "twitch-channel-panels",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelPanelsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Twitch channel's info panels",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-shell": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel page header: id, login, display name, primary colour, profile image, banner image, current stream (null when offline), roles and the channel's own settings exactly as Twitch sends it (operation `ChannelShell`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-shell",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's page header data",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/channel-support-buttons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the channel's support-button state (subscribe, gift and bits entry points) for an anonymous visitor: the user id, display name and the viewer-relative `self` edge, which is null when logged out exactly as Twitch sends it (operation `ChannelSupportButtons`); the payload is kept verbatim in data, so every field the selection returns is preserved. An unknown login is a 404.",
+        "operationId": "twitch-channel-support-buttons",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "xqc"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.channelDataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's support button state",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/clips": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Twitch channel's clips for a window (last 7 days by default; filter selects last_day, last_week, last_month or all_time), most-viewed first: title, view count, duration, curator, the game it was recorded under, and in each clip's extras every other key Twitch returns (slug, embed URL, language, broadcaster, assets, comment counts, flags). The response extras carry the page info. Twitch rejects a paging cursor from an anonymous reader, so one page of up to 100 clips is the most a call returns.",
+        "operationId": "twitch-clips",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. caedrel for twitch.tv/caedrel)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "caedrel"
+          },
+          {
+            "description": "Number of clips to return (default 20, max 100)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Clip window: last_day, last_week (default), last_month or all_time",
+            "enum": [
+              "last_day",
+              "last_week",
+              "last_month",
+              "all_time"
+            ],
+            "in": "query",
+            "name": "filter",
+            "type": "string",
+            "x-example": "last_week"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.clipsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's clips",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/schedule": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Twitch channel's upcoming broadcast schedule -- planned segments with title, start/end time, and game/category -- starting today. A channel with no schedule configured returns an empty segments list, not an error.",
+        "operationId": "twitch-schedule",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug)",
+            "in": "query",
+            "name": "channel",
+            "required": true,
+            "type": "string",
+            "x-example": "caedrel"
+          },
+          {
+            "description": "Number of weeks ahead to return, starting today (default 1, max 4)",
+            "in": "query",
+            "name": "weeks",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.scheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's broadcast schedule",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns mixed category and channel matches for a query -- live channels include current viewer count and stream title. Sourced from Twitch's own search-typeahead surface (a capped suggestion list, not a fully paginated results page).",
+        "operationId": "twitch-search",
+        "parameters": [
+          {
+            "description": "Search text (category/game name or channel name)",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "valorant"
+          },
+          {
+            "description": "Number of results to return (default 10, max 30)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Twitch channels and games/categories",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/streams": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the top currently-live streams for a Twitch game/category, ranked by viewer count: title, viewer count, broadcaster, and tags.",
+        "operationId": "twitch-streams",
+        "parameters": [
+          {
+            "description": "Twitch game/category slug (the lowercase URL slug from twitch.tv/directory/category/{slug})",
+            "in": "query",
+            "name": "game",
+            "required": true,
+            "type": "string",
+            "x-example": "league-of-legends"
+          },
+          {
+            "description": "Number of streams to return (default 20, max 100)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.streamsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the top live streams for a Twitch game/category",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/team": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Twitch team's full member roster, with live status and viewer count for whoever is currently live, plus team-level metadata (banner, logo, description, owner).",
+        "operationId": "twitch-team",
+        "parameters": [
+          {
+            "description": "Twitch team slug (the lowercase URL slug from twitch.tv/team/{slug})",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "yumetalent"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.teamResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch team's roster",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/top-games": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the top games/categories site-wide, ranked by total current viewers across all live streams under each one.",
+        "operationId": "twitch-top-games",
+        "parameters": [
+          {
+            "description": "Number of games to return (default 20, max 100)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.topGamesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Twitch's top games/categories",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/videos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Twitch channel's past-broadcast videos (VODs), ranked by view count: title, view count, length, publish date, and the game it was recorded under.",
+        "operationId": "twitch-videos",
+        "parameters": [
+          {
+            "description": "Twitch channel login (the lowercase URL slug, e.g. lck for twitch.tv/lck)",
+            "in": "query",
+            "name": "login",
+            "required": true,
+            "type": "string",
+            "x-example": "lck"
+          },
+          {
+            "description": "Number of videos to return (default 20, max 100)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.videosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch channel's videos (VODs)",
+        "tags": [
+          "twitch"
+        ]
+      }
+    },
+    "/twitch/vod-comments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a Twitch VOD's chat replay (past-broadcast chat messages), starting at a given point in the video's timeline. Paginate forward by re-requesting with the last returned comment's offset_seconds.",
+        "operationId": "twitch-vod-comments",
+        "parameters": [
+          {
+            "description": "Twitch VOD/video id (the numeric id from twitch.tv/videos/{id})",
+            "in": "query",
+            "name": "video",
+            "required": true,
+            "type": "string",
+            "x-example": "2845804307"
+          },
+          {
+            "description": "Start the page from this point in the VOD's timeline, in seconds (default 0)",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/twitch.vodCommentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Twitch VOD's chat replay",
+        "tags": [
+          "twitch"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "twitch"
+    }
+  ]
+}

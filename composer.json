@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/twitch",
+  "description": "PHP client for Crawlora's hosted Twitch API. Access channel profiles, categories, live streams, clips, videos, and schedules.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "twitch",
+    "twitch-api",
+    "twitch-scraper",
+    "twitch-data",
+    "twitch-channel-profiles",
+    "twitch-categories",
+    "twitch-live-streams",
+    "twitch-clips",
+    "twitch-videos",
+    "twitch-schedules"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Twitch\\": "php/src/Crawlora/Twitch/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Twitch\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=twitch-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-twitch",
+    "docs": "https://github.com/Crawlora-org/crawlora-twitch/blob/main/php/README.md"
+  }
+}

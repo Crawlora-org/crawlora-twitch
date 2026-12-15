@@ -1,0 +1,852 @@
+{
+  "platform": "twitch",
+  "operationCount": 22,
+  "operationIds": [
+    "twitch-category-banner",
+    "twitch-category-directory",
+    "twitch-channel",
+    "twitch-channel-about",
+    "twitch-channel-badges",
+    "twitch-channel-collaborators",
+    "twitch-channel-drops",
+    "twitch-channel-goals",
+    "twitch-channel-guests",
+    "twitch-channel-home-carousel",
+    "twitch-channel-leaderboards",
+    "twitch-channel-panels",
+    "twitch-channel-shell",
+    "twitch-channel-support-buttons",
+    "twitch-clips",
+    "twitch-schedule",
+    "twitch-search",
+    "twitch-streams",
+    "twitch-team",
+    "twitch-top-games",
+    "twitch-videos",
+    "twitch-vod-comments"
+  ],
+  "methods": {
+    "category_banner": "twitch-category-banner",
+    "category_directory": "twitch-category-directory",
+    "channel": "twitch-channel",
+    "channel_about": "twitch-channel-about",
+    "channel_badges": "twitch-channel-badges",
+    "channel_collaborators": "twitch-channel-collaborators",
+    "channel_drops": "twitch-channel-drops",
+    "channel_goals": "twitch-channel-goals",
+    "channel_guests": "twitch-channel-guests",
+    "channel_home_carousel": "twitch-channel-home-carousel",
+    "channel_leaderboards": "twitch-channel-leaderboards",
+    "channel_panels": "twitch-channel-panels",
+    "channel_shell": "twitch-channel-shell",
+    "channel_support_buttons": "twitch-channel-support-buttons",
+    "clips": "twitch-clips",
+    "schedule": "twitch-schedule",
+    "search": "twitch-search",
+    "streams": "twitch-streams",
+    "team": "twitch-team",
+    "top_games": "twitch-top-games",
+    "videos": "twitch-videos",
+    "vod_comments": "twitch-vod-comments"
+  },
+  "operations": {
+    "twitch-category-banner": {
+      "id": "twitch-category-banner",
+      "method": "GET",
+      "path": "/twitch/category-banner",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch category slug (the lowercase URL slug, e.g. just-chatting)",
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string",
+          "x-example": "just-chatting"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-category-directory": {
+      "id": "twitch-category-directory",
+      "method": "GET",
+      "path": "/twitch/category-directory",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch category slug (the lowercase URL slug, e.g. just-chatting)",
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string",
+          "x-example": "just-chatting"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel": {
+      "id": "twitch-channel",
+      "method": "GET",
+      "path": "/twitch/channel",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. caedrel for twitch.tv/caedrel)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "caedrel"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-about": {
+      "id": "twitch-channel-about",
+      "method": "GET",
+      "path": "/twitch/channel-about",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-badges": {
+      "id": "twitch-channel-badges",
+      "method": "GET",
+      "path": "/twitch/channel-badges",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-collaborators": {
+      "id": "twitch-channel-collaborators",
+      "method": "GET",
+      "path": "/twitch/channel-collaborators",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-drops": {
+      "id": "twitch-channel-drops",
+      "method": "GET",
+      "path": "/twitch/channel-drops",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-goals": {
+      "id": "twitch-channel-goals",
+      "method": "GET",
+      "path": "/twitch/channel-goals",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-guests": {
+      "id": "twitch-channel-guests",
+      "method": "GET",
+      "path": "/twitch/channel-guests",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-home-carousel": {
+      "id": "twitch-channel-home-carousel",
+      "method": "GET",
+      "path": "/twitch/channel-home-carousel",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-leaderboards": {
+      "id": "twitch-channel-leaderboards",
+      "method": "GET",
+      "path": "/twitch/channel-leaderboards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-panels": {
+      "id": "twitch-channel-panels",
+      "method": "GET",
+      "path": "/twitch/channel-panels",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-shell": {
+      "id": "twitch-channel-shell",
+      "method": "GET",
+      "path": "/twitch/channel-shell",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-channel-support-buttons": {
+      "id": "twitch-channel-support-buttons",
+      "method": "GET",
+      "path": "/twitch/channel-support-buttons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. xqc for twitch.tv/xqc)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "xqc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-clips": {
+      "id": "twitch-clips",
+      "method": "GET",
+      "path": "/twitch/clips",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "last_day",
+            "last_week",
+            "last_month",
+            "all_time"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. caedrel for twitch.tv/caedrel)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "caedrel"
+        },
+        {
+          "description": "Number of clips to return (default 20, max 100)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Clip window: last_day, last_week (default), last_month or all_time",
+          "enum": [
+            "last_day",
+            "last_week",
+            "last_month",
+            "all_time"
+          ],
+          "in": "query",
+          "name": "filter",
+          "type": "string",
+          "x-example": "last_week"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-schedule": {
+      "id": "twitch-schedule",
+      "method": "GET",
+      "path": "/twitch/schedule",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "channel",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "weeks",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug)",
+          "in": "query",
+          "name": "channel",
+          "required": true,
+          "type": "string",
+          "x-example": "caedrel"
+        },
+        {
+          "description": "Number of weeks ahead to return, starting today (default 1, max 4)",
+          "in": "query",
+          "name": "weeks",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-search": {
+      "id": "twitch-search",
+      "method": "GET",
+      "path": "/twitch/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text (category/game name or channel name)",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "valorant"
+        },
+        {
+          "description": "Number of results to return (default 10, max 30)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-streams": {
+      "id": "twitch-streams",
+      "method": "GET",
+      "path": "/twitch/streams",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch game/category slug (the lowercase URL slug from twitch.tv/directory/category/{slug})",
+          "in": "query",
+          "name": "game",
+          "required": true,
+          "type": "string",
+          "x-example": "league-of-legends"
+        },
+        {
+          "description": "Number of streams to return (default 20, max 100)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-team": {
+      "id": "twitch-team",
+      "method": "GET",
+      "path": "/twitch/team",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch team slug (the lowercase URL slug from twitch.tv/team/{slug})",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "yumetalent"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-top-games": {
+      "id": "twitch-top-games",
+      "method": "GET",
+      "path": "/twitch/top-games",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Number of games to return (default 20, max 100)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-videos": {
+      "id": "twitch-videos",
+      "method": "GET",
+      "path": "/twitch/videos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "login",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch channel login (the lowercase URL slug, e.g. lck for twitch.tv/lck)",
+          "in": "query",
+          "name": "login",
+          "required": true,
+          "type": "string",
+          "x-example": "lck"
+        },
+        {
+          "description": "Number of videos to return (default 20, max 100)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "twitch-vod-comments": {
+      "id": "twitch-vod-comments",
+      "method": "GET",
+      "path": "/twitch/vod-comments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "video",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Twitch VOD/video id (the numeric id from twitch.tv/videos/{id})",
+          "in": "query",
+          "name": "video",
+          "required": true,
+          "type": "string",
+          "x-example": "2845804307"
+        },
+        {
+          "description": "Start the page from this point in the VOD's timeline, in seconds (default 0)",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
